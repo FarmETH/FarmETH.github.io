@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tosco: video edits, animation and websites</title>
+<meta name="description" content="Short-form edits, product films, character animation and websites by Tosco. Turn the ring to scrub through the work.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Tosco: video edits, animation and websites">
+<meta property="og:description" content="Turn the ring to scrub through the work.">
+<meta property="og:image" content="https://farmeth.github.io/media/og.jpg">
+<meta name="theme-color" content="#a7a9a8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%231b1d1d' stroke-width='6'/%3E%3Cpath d='M22 16h10' stroke='%23ff5a3c' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wdth,wght@75..125,200..900&display=swap" rel="stylesheet">
+<!-- only the digit 0: Hubot Sans has a slashed zero that reads as 8 -->
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&text=0&display=swap" rel="stylesheet">
+<style>
+html,body{background:#a7a9a8}
+:root{--ink:#101212;--soft:#2b2f2e;--ring:#1b1d1d;--rule:#7f8281;--c:#2fc4a4;--pad:clamp(18px,2.6vw,48px);--out:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;color:var(--ink);font:400 17px/1.5 "Mona Sans","Hubot Sans",system-ui,sans-serif}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}
+h1,h2{font-weight:800;font-stretch:75%;line-height:.98;letter-spacing:-.012em;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+video,img,canvas{display:block;max-width:100%}
+
+/* hero: the ring */
+.hero{--d:min(118svh,74vw);position:relative;height:100svh;min-height:600px;overflow:hidden}
+.dial{position:absolute;left:2vw;top:50%;width:var(--d);height:var(--d);margin-top:calc(var(--d)/-2);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:50%}
+.dial:active{cursor:grabbing}
+.dial:focus-visible{outline-offset:-10px;outline-color:#fff}
+.metal{position:absolute;inset:.6%;border-radius:50%;background:conic-gradient(from 20deg,#1b1d1d,#34383799 8%,#1b1d1d 17%,#1b1d1d 34%,#3d4140 46%,#1b1d1d 58%,#1b1d1d 80%,#2c302f 91%,#1b1d1d),#1b1d1d;-webkit-mask:radial-gradient(closest-side,transparent 75.9%,#000 76.1%);mask:radial-gradient(closest-side,transparent 75.9%,#000 76.1%)}
+.dial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#spin{will-change:transform}
+.lab{font:600 14.5px "Mona Sans","Hubot Sans",sans-serif;font-stretch:75%;letter-spacing:.02em;fill:#b9bdbb}
+.lab.on{fill:#fff;font-weight:800}
+.stage{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.stage button{pointer-events:auto;display:block;cursor:inherit}
+.stage canvas{background:#1b1d1d url(media/poster/doors.jpg) center/cover;height:calc(var(--d)*.655);width:auto;aspect-ratio:506/900}
+.stage canvas.wide{width:calc(var(--d)*.655);height:auto;aspect-ratio:900/506}
+.stage canvas.live{background-image:none}
+.info{position:absolute;left:calc(2vw + var(--d) + 22px);right:var(--pad);top:0;bottom:0}
+.info h1{position:absolute;top:var(--pad);left:0;right:0;font-size:clamp(34px,3.35vw,68px)}
+.now{position:absolute;top:50%;left:0;right:0;padding-top:14px}
+.now::before{content:"";position:absolute;top:-2px;height:4px;left:calc(-22px - var(--d)*.02);right:0;background:var(--ink)}
+.now h2{font-size:clamp(24px,2vw,36px)}
+.now p{margin-top:8px;font-size:16px;line-height:1.42;color:var(--soft);min-height:4.3em;max-width:34ch}
+.ctl{display:flex;align-items:center;gap:8px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--ink);color:#fff;font-weight:650;text-decoration:none;border-radius:22px;white-space:nowrap;transition:background .2s,transform .12s var(--out)}
+.ico{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--ink);transition:background .2s,color .2s,transform .12s var(--out)}
+.ico svg{width:18px;height:18px;fill:currentColor}
+.btn:active,.ico:active{transform:scale(.95)}
+@media(hover:hover){.btn:hover{background:#3a3f3e}.ico:hover{background:var(--ink);color:#fff}}
+.jump{position:absolute;left:0;bottom:var(--pad);display:flex;flex-wrap:wrap;gap:2px 16px;list-style:none;font-size:15px;font-weight:600}
+.jump a,.more a,.cap a{text-decoration-thickness:1px;text-underline-offset:4px}
+.jump a{display:inline-block;padding:5px 0}
+
+/* contact sheet: every row shares one height, nothing is cropped */
+section{padding:clamp(64px,9vw,136px) var(--pad) 0}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,44ch);gap:16px 40px;align-items:end;margin-bottom:clamp(22px,3vw,40px)}
+.head h2{font-size:clamp(44px,7vw,116px)}
+.head p{color:var(--soft)}
+.row{display:flex;gap:clamp(12px,1.5vw,24px);margin-bottom:clamp(26px,3vw,44px)}
+.it{flex:var(--a) 1 0;min-width:0;text-decoration:none;display:block}
+.it .f{display:block;position:relative;aspect-ratio:var(--a);background:#1b1d1d;overflow:hidden}
+.it video,.it img{width:100%;height:100%;object-fit:cover}
+.it b{display:flex;justify-content:space-between;gap:12px;margin-top:11px;font-weight:750;font-stretch:88%;font-size:19px;line-height:1.2}
+.it b i{font-style:normal;font-weight:500;font-size:15px;color:var(--soft)}
+.it span.d{display:block;margin-top:3px;font-size:15.5px;line-height:1.42;color:var(--soft);max-width:46ch}
+.it .f::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 var(--ink);transition:box-shadow .28s var(--out)}
+@media(hover:hover){.it:hover .f::after{box-shadow:inset 0 0 0 6px var(--ink)}}
+.it:active .f::after{box-shadow:inset 0 0 0 10px var(--ink)}
+.two .it{flex:1 1 0}
+
+/* index */
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:34px clamp(20px,3vw,48px);border-top:4px solid var(--ink);padding-top:22px}
+.more h3{font-weight:750;font-size:19px;margin-bottom:8px}
+.more ul{list-style:none}
+.more a{display:block;padding:6px 0;line-height:1.35}
+
+.end{padding-bottom:clamp(40px,6vw,90px)}
+.end h2{font-size:clamp(44px,8.4vw,140px);max-width:13ch}
+.end .say{margin-top:24px;font-size:clamp(19px,1.6vw,24px);line-height:1.42;max-width:38ch}
+.end small{display:block;margin-top:clamp(50px,8vw,110px);font-size:14.5px;line-height:1.5;color:var(--soft);max-width:70ch}
+
+dialog{border:0;padding:0;margin:auto;background:#1b1d1d;color:#fff;max-width:calc(100vw - 24px);max-height:calc(100svh - 24px);overflow:hidden;opacity:0;transform:translateY(14px) scale(.98);transition:opacity .16s ease-in,transform .16s ease-in,display .16s allow-discrete,overlay .16s allow-discrete}
+dialog[open]{opacity:1;transform:none;transition:opacity .3s var(--out),transform .42s var(--out),display .42s allow-discrete,overlay .42s allow-discrete}
+@starting-style{dialog[open]{opacity:0;transform:translateY(14px) scale(.98)}}
+dialog::backdrop{background:#101212e0}
+dialog video{background:#000;width:auto;height:auto;max-width:calc(100vw - 24px);max-height:calc(100svh - 24px - 68px);aspect-ratio:var(--a)}
+dialog video.v{height:calc(100svh - 92px);max-height:900px;max-width:100%}
+dialog video.w{width:min(1180px,calc(100vw - 24px),calc((100svh - 92px)*1.777))}
+.bar{display:flex;align-items:center;gap:16px;height:68px;padding:0 10px 0 18px}
+.bar strong{flex:1;font-weight:750;font-size:17px;line-height:1.15}
+.bar a{font-size:15px;white-space:nowrap;text-underline-offset:4px;padding:10px 0}
+.bar .ico{border-color:#fff;flex:none}
+dialog :focus-visible{outline-color:#fff}
+@media(hover:hover){.bar .ico:hover{background:#fff;color:#101212}}
+
+@media(max-width:820px){
+ .hero{--d:min(132vw,600px);height:auto;min-height:0;display:flex;flex-direction:column;padding:22px 0 0}
+ .info{display:contents}
+ .info h1{position:static;order:0;padding:0 var(--pad);font-size:clamp(42px,12.4vw,66px)}
+ .dial{position:relative;order:1;left:50%;top:0;margin:20px 0 0 calc(var(--d)/-2);flex:none}
+ .now{position:relative;order:2;top:0;padding:20px var(--pad) 0}
+ .now::before{top:calc(var(--d)*-.02);left:50%;right:auto;width:4px;height:calc(var(--d)*.02 + 12px);margin-left:-2px}
+ .now h2{font-size:30px}.now p{min-height:2.9em;max-width:none}
+ .jump{position:static;order:3;padding:18px var(--pad) 0;font-size:16px}.jump a{padding:8px 0}
+ .head{grid-template-columns:1fr}
+ .row{flex-wrap:wrap;gap:24px 14px}
+ .it{flex:1 1 100%}.it.v{flex:1 1 calc(50% - 7px)}
+ .row:not(:has(.v ~ .v)) .it.v{flex:0 0 64%}
+ .two .it{flex:1 1 100%}
+ .it b{font-size:17px}.it.v b{flex-wrap:wrap}
+}
+@media(max-width:820px) and (max-height:500px){dialog video.v{height:calc(100svh - 92px)}}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ dialog,dialog[open]{transform:none;transition:opacity .15s,display .15s allow-discrete,overlay .15s allow-discrete}
+ @starting-style{dialog[open]{transform:none}}
+ .btn:active,.ico:active{transform:none}.it .f::after,.btn,.ico{transition:none}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="hero" id="top">
+ <div class="dial" id="dial" role="slider" tabindex="0" aria-label="Scrub through the reel" aria-valuemin="0" aria-valuemax="24" aria-valuenow="0" aria-valuetext="One-way doors">
+  <div class="metal"></div>
+  <svg viewBox="-500 -500 1000 1000" aria-hidden="true"><g id="spin"></g></svg>
+  <div class="stage"><button id="open" tabindex="-1" aria-label="Watch this piece"><canvas id="cv" width="506" height="900"></canvas></button></div>
+ </div>
+ <div class="info">
+  <h1>Edits, animation and websites by Tosco</h1>
+  <div class="now">
+   <h2 id="nt">One-way doors</h2>
+   <p id="nd">Jeff Bezos on decisions you can't undo. Turn the ring to scrub to the next piece.</p>
+   <div class="ctl">
+    <button class="btn" id="watch">Watch it</button>
+    <button class="ico" id="prev" aria-label="Previous piece"><svg viewBox="0 0 18 18"><path d="M2 2h3v14H2zM16 2v14L6 9z"/></svg></button>
+    <button class="ico" id="pp" aria-label="Pause the reel"><svg viewBox="0 0 18 18"><path id="ppi" d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg></button>
+    <button class="ico" id="next" aria-label="Next piece"><svg viewBox="0 0 18 18"><path d="M13 2h3v14h-3zM2 2v14l10-7z"/></svg></button>
+   </div>
+  </div>
+  <ul class="jump"><li><a href="#shorts">Shorts</a></li><li><a href="#product">Product films</a></li><li><a href="#worlds">Characters</a></li><li><a href="#sites">Websites</a></li><li><a href="#all">Everything</a></li></ul>
+ </div>
+</div>
+
+<section id="shorts">
+ <div class="head"><h2>Talking heads, cut tight</h2><p>Each one is cut down to a single idea, with captions and graphics timed to the words. Tap any of them to watch with sound.</p></div>
+ <div class="row" data-row="doors frontier hands messages"></div>
+</section>
+
+<section id="product">
+ <div class="head"><h2>Products, explained fast</h2><p>Launch films and app teasers of 15 to 30 seconds. I draw and animate the interface, so you don't need to film a screen.</p></div>
+ <div class="row" data-row="cashlane qisma3"></div>
+ <div class="row" data-row="dawn c20"></div>
+ <div class="row" data-row="spool streak"></div>
+</section>
+
+<section id="worlds">
+ <div class="head"><h2>Characters and places</h2><p>Story shorts, a Blender street and a six-minute cartoon explainer. I'm a robotics engineer by training, so I also build and rig the 3D.</p></div>
+ <div class="row" data-row="lumi maple"></div>
+ <div class="row" data-row="blip lake"></div>
+ <div class="row" data-row="spacex"></div>
+</section>
+
+<section id="sites">
+ <div class="head"><h2>Websites you can poke</h2><p>All of these are live. Drive the road, feed the duck, spin the icons. They're my own concepts, not the companies' official sites.</p></div>
+ <div class="row two" data-sites="theory telltale"></div>
+ <div class="row two" data-sites="pond icons firsthold"></div>
+ <div class="row two" data-sites="mahj fitness hoot"></div>
+</section>
+
+<section id="all">
+ <div class="head"><h2>The rest of it</h2><p>More edits, films, design and writing, each on its own page.</p></div>
+ <div class="more" id="more"></div>
+</section>
+
+<section class="end" id="hire">
+ <h2>Send me one clip or one page</h2>
+ <p class="say">Reply to me where you found this link and tell me what it has to do. I work at UTC+2, so I'm online all day with Europe and through the US morning.</p>
+ <small>These are samples and concepts I made myself. The companies and speakers shown didn't commission them, and their footage, names and logos belong to them. The page is grey for the same reason a colour-grading room is: it keeps the colours in the work true.</small>
+</section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dt"><video id="dv" controls playsinline></video><div class="bar"><strong id="dt"></strong><a id="dp" target="_blank" rel="noopener">See its page</a><button class="ico" id="dx" aria-label="Close"><svg viewBox="0 0 18 18"><path d="M3.5 1.5 9 7l5.5-5.5 2 2L11 9l5.5 5.5-2 2L9 11l-5.5 5.5-2-2L7 9 1.500 3.500z"/></svg></button></div></dialog>
+
+<script>
+/* ---------- the work. Add new pieces here ---------- */
+const V=.5625,W=1.7778,U='https://farmeth.github.io/';
+const P={
+ doors:{t:'One-way doors',a:V,n:'0:41',c:'#2fc4a4',p:'vexora-one-way-doors/',d:"Jeff Bezos on decisions you can't undo. The whole edit hangs on one image: the door."},
+ c20:{t:'Robot joint',a:W,n:'0:30',c:'#f39a35',p:'tosco042/cosine-c20/',d:'The Cosine C-20 actuator, opened up in 3D from its public specs.'},
+ qisma3:{t:'Qisma teaser',a:V,n:'0:15',c:'#ff765b',p:'tosco042/qisma/',d:'One of five teasers for a made-up bill-splitting app. Type and UI only.'},
+ maple:{t:'Maple Street',a:W,n:'0:30',c:'#9bd27f',p:'tosco042/maple-street/',d:'A morning dog walk, modelled and animated in Blender.'},
+ hands:{t:'Better hands',a:V,n:'0:20',c:'#ff4f6b',p:'video-uploads/better_hands.html',d:'Alex Karp in 20 seconds. Each chart and prop lands on the word it belongs to.'},
+ blip:{t:'Meet Blip',a:W,n:'0:10',c:'#3bd3e6',p:'video-samples/saas-explainers/',d:'A robot joins the office and finishes the week before lunch.'},
+ lumi:{t:'The last letter',a:V,n:'0:30',c:'#f1c64b',p:'tosco-showreel/',d:'A girl races the sunset on a leaf glider to deliver one letter.'},
+ cashlane:{t:'Cashlane',a:W,n:'0:30',c:'#2fe08c',p:'video-samples/saas-explainers/',d:'Launch film for an invoicing app. One switch, and the overdue table clears itself.'},
+ frontier:{t:'Frontier',a:V,n:'1:08',c:'#8fb4ff',p:'rubio-frontier-edit/',d:'A Marco Rubio speech, with archive footage that shows what is being said.'},
+ spacex:{t:'SpaceX shares',a:W,n:'5:56',c:'#ffd23f',p:'tosco-showreel/',full:U+'tosco-showreel/videos/why-musk-spacex-shares.mp4',d:'A six-minute cartoon explainer, held together by one recurring character.'},
+ dawn:{t:'Dawn',a:V,n:'0:20',c:'#ffb04a',p:'tosco042/samples/dawn.mp4',d:"Ad for an alarm you can't snooze. You squat until it stops."},
+ lake:{t:'Lake at dawn',a:W,n:'0:10',c:'#ff7d52',p:'tosco042/lake-at-dawn/',d:'One slow crane move. The sky turns from red to gold as it pulls back.'},
+ messages:{t:'40,000 messages',a:V,n:'0:40',p:'tosco042/founder-shorts/',d:'One moment found inside a long founder video, with calm captions.'},
+ spool:{t:'Spool',a:W,n:'0:20',p:'video-samples/saas-explainers/',d:'An AI that waits on hold for you. Light, quiet interface animation.'},
+ streak:{t:'Streak',a:W,n:'0:20',p:'video-samples/saas-explainers/',d:'A habit app, told through one drawn character.'}
+};
+const REEL=['doors','c20','qisma3','maple','hands','blip','lumi','cashlane','frontier','spacex','dawn','lake'];
+const SITES={
+ theory:['theory-app-sample/','The wrong answer is the lesson','A driving theory app you can use. The road moves as you scroll.'],
+ telltale:['tosco042/telltale/','Telltale','A homepage where you pick the cover and name of the book you would give.'],
+ pond:['tosco042/rive-pond/','Duck pond','Tap the water, feed a duck, earn a coin. For a classroom app.'],
+ icons:['agent-icons/','Agent icons','18 live 3D icons. Drag one to turn it.'],
+ firsthold:['tosco042/firsthold/','FirstHold','Homepage concept for a live-events platform.'],
+ mahj:['tosco042/silverthread/','Make My Mahj','A launch kit with the voice, the grid and the Reels.'],
+ fitness:['tosco042/fitness-lut/','Fitness Clean','A colour grade you can test on skin tones in the page.'],
+ hoot:['tosco042/talking-head/','Hoot','A 3D owl that lip-syncs live in the browser.']
+};
+const MORE={
+ 'More edits':[['linkedin-clips/','LinkedIn clips from two long videos'],['tosco042/founder-shorts/','Four founder shorts'],['seoul-reels/','Seoul food reel, planned shot by shot'],['tydal-sample/','Two Reels and two ads for TYDAL'],['video-samples/heygen-dialogue/','Sales training in English and Spanish']],
+ 'Motion and 3D':[['video-samples/saas-explainers/','Seven SaaS explainers'],['tosco042/qisma/','All five Qisma teasers'],['tosco-showreel/','Animation showreel'],['vexora-logo/','Vexora logo, in 16 animated styles'],['video-samples/tosco-bot-spine/','Tosco-Bot, a 2D game rig'],['tosco042/blender-gallery/','A gallery, from SketchUp to web 3D']],
+ 'Websites and brands':[['tosco042/powerhouse/','Powerhouse Casting'],['tosco042/thehotls/','theHotls brand update'],['tosco042/nationalpak/','NATPAK packaging'],['tosco042/adorncroft/','Adorn Croft product page'],['tosco042/jiro/','Jiro brand kit'],['tosco042/legibility/','The Legibility Project']],
+ 'Design and writing':[['tosco042/being-well/','Podcast thumbnails for Being Well'],['script-samples/','Scripts for drama ads and Reels'],['sunshine-reset-sample/','The Sunshine Reset course launch'],['tosco042/prospect/','Social plan for a concrete company'],['shopify-cro-demo/','Shopify landing page and product page']]
+};
+/* ---------- build ---------- */
+const $=s=>document.querySelector(s),rm=matchMedia('(prefers-reduced-motion:reduce)'),small=matchMedia('(max-width:820px)');
+const full=k=>P[k].full||'media/full/'+k+'.mp4';
+document.querySelectorAll('[data-row]').forEach(r=>r.innerHTML=r.dataset.row.split(' ').map(k=>{const p=P[k];return `<a class="it${p.a<1?' v':''}" style="--a:${p.a}" href="${full(k)}" data-k="${k}"><span class="f"><video muted loop playsinline preload="none" poster="media/poster/${k}.jpg" data-src="media/loop/${k}.mp4" aria-hidden="true" tabindex="-1"></video></span><b>${p.t}<i>${p.n}</i></b><span class="d">${p.d}</span></a>`}).join(''));
+document.querySelectorAll('[data-sites]').forEach(r=>r.innerHTML=r.dataset.sites.split(' ').map(k=>{const s=SITES[k];return `<a class="it" style="--a:1.6" href="${U+s[0]}" target="_blank" rel="noopener"><span class="f"><img src="media/site/${k}.jpg" alt="" loading="lazy" width="1000" height="625"></span><b>${s[1]}</b><span class="d">${s[2]}</span></a>`}).join(''));
+$('#more').innerHTML=Object.entries(MORE).map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li><a href="${U+x[0]}" target="_blank" rel="noopener">${x[1]}</a></li>`).join('')}</ul></div>`).join('');
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!rm.matches){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'80px'});
+document.querySelectorAll('.it video').forEach(v=>io.observe(v));
+
+/* ring: 24 s of reel = one full turn, 15 degrees a second */
+const rad=a=>a*Math.PI/180,pt=(r,a)=>(r*Math.cos(rad(a))).toFixed(2)+' '+(r*Math.sin(rad(a))).toFixed(2);
+let g='',teeth='';for(let i=0;i<180;i++){const a=i*2;teeth+=(i?'L':'M')+pt(499,a+.35)+'L'+pt(499,a+1.05)+'L'+pt(492,a+1.3)+'L'+pt(492,a+2.1)}
+g+=`<path d="${teeth}Z M${pt(489,0)}A489 489 0 1 1 ${pt(489,359.9)}Z" fill="#1b1d1d" fill-rule="evenodd"/>`;
+let t1='',t2='';for(let i=0;i<240;i++){const a=i*1.5;if(i%10)t1+=`M${pt(481,a)}L${pt(487,a)}`;else t2+=`M${pt(i%20?477:380,a)}L${pt(487,a)}`}
+g+=`<path d="${t1}" stroke="#8b908e" stroke-width="1"/><path d="${t2}" stroke="#d6d9d7" stroke-width="1.4" opacity=".75"/>`;
+REEL.forEach((k,i)=>{const a=i*30;g+=`<path d="M${pt(377,a+.4)}A377 377 0 0 1 ${pt(377,a+29.6)}" stroke="${P[k].c}" stroke-width="5" fill="none"/><text class="lab" data-i="${i}" x="388" y="5" transform="rotate(${a+15})">${P[k].t}</text>`});
+$('#spin').innerHTML=g;
+const labs=[...document.querySelectorAll('.lab')];
+
+/* reel player */
+const T=24,reel=document.createElement('video');Object.assign(reel,{muted:true,loop:true,playsInline:true,preload:'auto'});reel.setAttribute('playsinline','');
+const cv=$('#cv'),cx=cv.getContext('2d'),dial=$('#dial'),spin=$('#spin');
+let pos=0,vel=0,mode='idle',want=true,vis=true,modal=false,cur=-1,shown=-1,last=0;
+const mod=(x,n)=>((x%n)+n)%n,at=t=>Math.min(11,Math.floor(mod(t,T)/2));
+function paint(mt){const i=at(mt+.004),wide=P[REEL[i]].a>1;
+ if(i!==shown){shown=i;cv.classList.toggle('wide',wide);cv.classList.add('live');const w=wide?900:506,h=wide?506:900;if(cv.width!==w){cv.width=w;cv.height=h}}
+ wide?cx.drawImage(reel,1,198,898,504,0,0,900,506):cx.drawImage(reel,198,1,504,898,0,0,506,900)}
+if('requestVideoFrameCallback' in reel){const f=(n,m)=>{paint(m.mediaTime);reel.requestVideoFrameCallback(f)};reel.requestVideoFrameCallback(f)}
+else{reel.addEventListener('seeked',()=>paint(reel.currentTime));(function f(){if(!reel.paused)paint(reel.currentTime);requestAnimationFrame(f)})()}
+function label(){const i=at(pos);if(i===cur)return;cur=i;const p=P[REEL[i]];labs.forEach((l,j)=>l.classList.toggle('on',i===j));$('#nt').textContent=p.t;$('#nd').textContent=p.d;dial.setAttribute('aria-valuetext',p.t);dial.setAttribute('aria-valuenow',Math.round(mod(pos,T)))}
+const turn=()=>{spin.setAttribute('transform',`rotate(${(small.matches?90:0)-pos*15})`);label()};
+const seek=()=>{if(reel.readyState&&!reel.seeking)reel.currentTime=Math.min(mod(pos,T),(reel.duration||T)-.02)};
+function settle(){if(want&&vis&&!modal){mode='play';reel.currentTime=Math.min(mod(pos,T),(reel.duration||T)-.02);reel.play().catch(()=>{want=false;mode='idle';icon()})}else{mode='idle';reel.pause();seek()}}
+function tick(n){const dt=Math.min(.05,(n-last)/1000||0);last=n;
+ if(mode==='play'){let e=mod(reel.currentTime-pos+T/2,T)-T/2;pos+=reel.paused||reel.seeking?0:dt+e*.08;if(Math.abs(e)>.6)pos+=e;turn()}
+ else if(mode==='coast'){const tgt=want?1:0;vel=tgt+(vel-tgt)*Math.exp(-dt*2.3);pos+=vel*dt;turn();seek();if(Math.abs(vel-tgt)<.12)settle()}
+ else if(mode==='glide'){const e=goal-pos;pos+=e*(1-Math.exp(-dt*11));turn();seek();if(Math.abs(e)<.012){pos=goal;settle()}}
+ else if(mode==='drag')seek();
+ requestAnimationFrame(tick)}
+let goal=0;
+const icon=()=>{$('#ppi').setAttribute('d',want?'M3 2h4v14H3zM11 2h4v14h-4z':'M4 1.500 16 9 4 16.500z');$('#pp').setAttribute('aria-label',want?'Pause the reel':'Play the reel')};
+function go(to){reel.pause();goal=to;if(rm.matches){pos=to;turn();settle()}else mode='glide'}
+const step=d=>{const i=Math.floor((mode==='glide'?goal:pos)/2+1e-6);go((i+d)*2+.9)};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#pp').onclick=()=>{want=!want;icon();settle()};
+dial.addEventListener('keydown',e=>{if(e.target!==dial)return;const k={ArrowRight:1/6,ArrowUp:1/6,ArrowLeft:-1/6,ArrowDown:-1/6}[e.key];
+ if(k){want=false;icon();go((mode==='glide'?goal:pos)+k)}else if(e.key==='PageUp')step(1);else if(e.key==='PageDown')step(-1);else if(e.key==='Home')go(Math.floor(pos/T)*T+.9);else if(e.key==='End')go(Math.floor(pos/T)*T+22.9);else if(e.key===' ')$('#pp').click();else if(e.key==='Enter')play(REEL[at(pos)],dial);else return;e.preventDefault()});
+/* drag: the ring follows the hand, then runs on */
+let drag=null,moved=0;
+const ang=e=>{const r=dial.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)*180/Math.PI};
+dial.addEventListener('pointerdown',e=>{if(e.button)return;drag={a:ang(e),x:e.clientX,y:e.clientY,t:e.timeStamp};moved=0;vel=0});
+addEventListener('pointermove',e=>{if(!drag)return;if(moved<6){moved=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);if(moved<6)return;reel.pause();mode='drag';drag.a=ang(e);drag.t=e.timeStamp;try{dial.setPointerCapture(e.pointerId)}catch(_){}return}
+ const a=ang(e),d=mod(a-drag.a+180,360)-180,dt=Math.max(.004,(e.timeStamp-drag.t)/1000);pos-=d/15;vel=vel*.6+(-d/15/dt)*.4;drag.a=a;drag.t=e.timeStamp;turn()});
+const drop=e=>{if(!drag)return;const idle=e.timeStamp-drag.t>90;drag=null;if(mode!=='drag')return;if(rm.matches){want=false;icon();settle();return}if(idle)vel=0;vel=Math.max(-14,Math.min(14,vel));mode='coast'};
+addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+dial.addEventListener('click',e=>{if(moved>=6){e.preventDefault();e.stopPropagation();moved=0}},true);
+$('#open').onclick=()=>play(REEL[at(pos)],$('#watch'));$('#watch').onclick=()=>play(REEL[at(pos)],$('#watch'));
+const pausing=()=>{const ok=vis&&!modal&&!document.hidden;if(!ok&&(mode==='play'||mode==='coast')){mode='idle';reel.pause()}else if(ok&&mode==='idle'&&want&&reel.readyState)settle()};
+new IntersectionObserver(e=>{vis=e[0].isIntersecting;pausing()},{threshold:.05}).observe(dial);
+document.addEventListener('visibilitychange',pausing);small.addEventListener('change',turn);
+/* opening move: the ring is already spinning when you arrive, and slows to real time */
+turn();icon();
+reel.addEventListener('loadeddata',()=>{if(rm.matches){want=false;icon();pos=.9;turn();settle();return}reel.play().then(()=>{if(mode!=='idle')return;reel.pause();pos=-7;vel=9;mode='coast'}).catch(()=>{want=false;icon();seek()})},{once:true});
+reel.src='media/reel.mp4';reel.load();requestAnimationFrame(tick);
+
+/* viewer */
+const dlg=$('#dlg'),dv=$('#dv');let back=null;
+function play(k,from){const p=P[k];back=from;modal=true;pausing();dv.className=p.a>1?'w':'v';dv.style.setProperty('--a',p.a);dv.poster='media/poster/'+k+'.jpg';dv.src=full(k);$('#dt').textContent=p.t;$('#dp').href=U+p.p;dlg.showModal();dv.play().catch(()=>{})}
+dlg.addEventListener('close',()=>{dv.pause();dv.removeAttribute('src');dv.load();modal=false;pausing();back&&back.focus({preventScroll:true})});
+$('#dx').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-k]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();play(a.dataset.k,a)});
+</script>
+</body>
+</html>
