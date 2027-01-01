@@ -78,6 +78,7 @@ section{padding:clamp(64px,9vw,136px) var(--pad) 0}
 .two .it{flex:1 1 0}
 
 /* index */
+#groups{margin-bottom:clamp(40px,5vw,72px)}
 .more{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:34px clamp(20px,3vw,48px);border-top:4px solid var(--ink);padding-top:22px}
 .more h3{font-weight:750;font-size:19px;margin-bottom:8px}
 .more ul{list-style:none}
@@ -147,9 +148,18 @@ dialog :focus-visible{outline-color:#fff}
     <button class="ico" id="next" aria-label="Next piece"><svg viewBox="0 0 18 18"><path d="M13 2h3v14h-3zM2 2v14l10-7z"/></svg></button>
    </div>
   </div>
-  <ul class="jump"><li><a href="#shorts">Shorts</a></li><li><a href="#product">Product films</a></li><li><a href="#worlds">Characters</a></li><li><a href="#sites">Websites</a></li><li><a href="#all">Everything</a></li></ul>
+  <ul class="jump"><li><a href="#new">New</a></li><li><a href="#shorts">Shorts</a></li><li><a href="#product">Product films</a></li><li><a href="#worlds">Characters</a></li><li><a href="#sites">Websites</a></li><li><a href="#all">Everything</a></li></ul>
  </div>
 </div>
+
+<section id="new">
+ <div class="head"><h2>New on the bench</h2><p>Self-made samples and concepts, most of them 10 to 15 seconds long. The brand names show who each idea is about; none of these is an official video. Tap any of them to watch with sound.</p></div>
+ <div class="row" data-row="coprod zyke-band"></div>
+ <div class="row" data-row="parga-japon circuit-ninja"></div>
+ <div class="row" data-row="kosmo pawpulse doorbotics duo-fold"></div>
+ <div class="row" data-row="sallea polden-trailer"></div>
+ <a class="btn" href="https://farmeth.github.io/work/">See the full list</a>
+</section>
 
 <section id="shorts">
  <div class="head"><h2>Talking heads, cut tight</h2><p>Each one is cut down to a single idea, with captions and graphics timed to the words. Tap any of them to watch with sound.</p></div>
@@ -179,7 +189,8 @@ dialog :focus-visible{outline-color:#fff}
 </section>
 
 <section id="all">
- <div class="head"><h2>The rest of it</h2><p>More edits, films, design and writing, each on its own page.</p></div>
+ <div class="head"><h2>The rest of it</h2><p>Each kind of work has its own page with everything on it. Below that, more edits, films, design and writing.</p></div>
+ <div class="more" id="groups"></div>
  <div class="more" id="more"></div>
 </section>
 
@@ -212,6 +223,18 @@ const P={
  spool:{t:'Spool',a:W,n:'0:20',p:'video-samples/saas-explainers/',d:'An AI that waits on hold for you. Light, quiet interface animation.'},
  streak:{t:'Streak',a:W,n:'0:20',p:'video-samples/saas-explainers/',d:'A habit app, told through one drawn character.'}
 };
+/* new samples: films live in the concepts repo, media/poster and media/loop hold the small preview (steps: FarmETH/work README) */
+const N=(k,t,a,n,d)=>P[k]={t,a,n,d,p:'concepts/'+k+'/',full:U+'concepts/'+k+'/film.mp4'};
+N('coprod','One bus, one robot',W,'0:12','Loose cables pull into one line, four modules click on, and a robot gets up. Concept for coprod.');
+N('zyke-band','The loud screen goes dark',V,'0:12','A watch full of alerts becomes a plain band. Concept for Zyke Band.');
+N('parga-japon','Spain to Japan, stop by stop',W,'0:14','A paper map, one flight and a train through four cities. Self-made sample, in Spanish.');
+N('circuit-ninja','From ZIP to board',W,'0:12','The layers are checked, the copper draws itself and the board ships. Concept for CircuitNinja.');
+N('kosmo','The building that washes itself',V,'0:12','A wave takes the words away. Self-made sample, in French.');
+N('pawpulse','Same number, different dog',V,'0:13','Both at 104 bpm, with two meanings. Concept for PawPulse.');
+N('doorbotics','Hands full? Press.',V,'0:11','One button, and the door opens. Concept for Theodoor.');
+N('duo-fold','It unfolds',V,'0:12','A keyboard that folds onto your phone. Concept for Duo Fold.');
+N('sallea','Print, wrap, wash',W,'0:13','A salt core is printed, wrapped in carbon fibre and dissolved. Concept for sallea.');
+N('polden-trailer','Before the Tide',W,'0:26','Trailer for my own small game prototype, in Russian. You can play it on its page.');
 const REEL=['doors','c20','qisma3','maple','hands','blip','lumi','cashlane','frontier','spacex','dawn','lake'];
 const SITES={
  garages:['automakers/','Automakers','Ten garages in 3D on one city map. Tap a number to visit each site.'],
@@ -225,6 +248,13 @@ const SITES={
  fitness:['tosco042/fitness-lut/','Fitness Clean','A colour grade you can test on skin tones in the page.'],
  hoot:['tosco042/talking-head/','Hoot','A 3D owl that lip-syncs live in the browser.']
 };
+/* one page per kind of work, built from the FarmETH/work repo */
+const GROUPS={
+ 'Video':[['reels/','Reels, Shorts and TikTok'],['ads/','Ads'],['trailers/','Trailers and teasers'],['youtube/','YouTube and long videos'],['talking-head/','Talking heads and podcast clips'],['ai-video/','AI video']],
+ 'Motion':[['product-films/','Product films'],['motion/','Motion graphics'],['animation/','2D animation'],['lessons/','Lessons and how-it-works'],['maps/','Maps and travel']],
+ '3D and software':[['3d/','3D and Blender'],['hardware/','Robots and hardware'],['saas/','SaaS launch films'],['apps/','App teasers']],
+ 'Web and brand':[['websites/','Websites'],['shopify/','Shopify, SEO and audits'],['brand/','Logos, icons and thumbnails'],['work/','The map of everything']]
+};
 const MORE={
  'More edits':[['linkedin-clips/','LinkedIn clips from two long videos'],['tosco042/founder-shorts/','Four founder shorts'],['seoul-reels/','Seoul food reel, planned shot by shot'],['tydal-sample/','Two Reels and two ads for TYDAL'],['video-samples/heygen-dialogue/','Sales training in English and Spanish']],
  'Motion and 3D':[['video-samples/saas-explainers/','Seven SaaS explainers'],['tosco042/qisma/','All five Qisma teasers'],['tosco-showreel/','Animation showreel'],['vexora-logo/','Vexora logo, in 16 animated styles'],['video-samples/tosco-bot-spine/','Tosco-Bot, a 2D game rig'],['tosco042/blender-gallery/','A gallery, from SketchUp to web 3D']],
@@ -236,7 +266,7 @@ const $=s=>document.querySelector(s),rm=matchMedia('(prefers-reduced-motion:redu
 const full=k=>P[k].full||'media/full/'+k+'.mp4';
 document.querySelectorAll('[data-row]').forEach(r=>r.innerHTML=r.dataset.row.split(' ').map(k=>{const p=P[k];return `<a class="it${p.a<1?' v':''}" style="--a:${p.a}" href="${full(k)}" data-k="${k}"><span class="f"><video muted loop playsinline preload="none" poster="media/poster/${k}.jpg" data-src="media/loop/${k}.mp4" aria-hidden="true" tabindex="-1"></video></span><b>${p.t}<i>${p.n}</i></b><span class="d">${p.d}</span></a>`}).join(''));
 document.querySelectorAll('[data-sites]').forEach(r=>r.innerHTML=r.dataset.sites.split(' ').map(k=>{const s=SITES[k];return `<a class="it" style="--a:1.6" href="${U+s[0]}" target="_blank" rel="noopener"><span class="f"><img src="media/site/${k}.jpg" alt="" loading="lazy" width="1000" height="625"></span><b>${s[1]}</b><span class="d">${s[2]}</span></a>`}).join(''));
-$('#more').innerHTML=Object.entries(MORE).map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li><a href="${U+x[0]}" target="_blank" rel="noopener">${x[1]}</a></li>`).join('')}</ul></div>`).join('');
+for(const[id,o]of[['#groups',GROUPS],['#more',MORE]])$(id).innerHTML=Object.entries(o).map(([h,l])=>`<div><h3>${h}</h3><ul>${l.map(x=>`<li><a href="${U+x[0]}" target="_blank" rel="noopener">${x[1]}</a></li>`).join('')}</ul></div>`).join('');
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!rm.matches){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{})}else v.pause()}),{rootMargin:'80px'});
 document.querySelectorAll('.it video').forEach(v=>io.observe(v));
