@@ -45,7 +45,10 @@ video,img,canvas{display:block;max-width:100%}
 .stage canvas.wide{width:calc(var(--d)*.655);height:auto;aspect-ratio:900/506}
 .stage canvas.live{background-image:none}
 .info{position:absolute;left:calc(2vw + var(--d) + 22px);right:var(--pad);top:0;bottom:0}
-.info h1{position:absolute;top:var(--pad);left:0;right:0;font-size:clamp(34px,3.35vw,68px)}
+.lead{position:absolute;top:var(--pad);left:0;right:0}
+.info h1{font-size:clamp(34px,3.35vw,68px)}
+.want{margin-top:clamp(14px,1.5vw,24px)}
+.want p{font-size:17px;line-height:1.35;color:var(--soft);margin-bottom:10px}
 .now{position:absolute;top:50%;left:0;right:0;padding-top:14px}
 .now::before{content:"";position:absolute;top:-2px;height:4px;left:calc(-22px - var(--d)*.02);right:0;background:var(--ink)}
 .now h2{font-size:clamp(24px,2vw,36px)}
@@ -86,8 +89,50 @@ section{padding:clamp(64px,9vw,136px) var(--pad) 0}
 
 .end{padding-bottom:clamp(40px,6vw,90px)}
 .end h2{font-size:clamp(44px,8.4vw,140px);max-width:13ch}
-.end .say{margin-top:24px;font-size:clamp(19px,1.6vw,24px);line-height:1.42;max-width:38ch}
+.end .say{margin:24px 0 clamp(26px,3vw,44px);font-size:clamp(19px,1.6vw,24px);line-height:1.42;max-width:38ch}
 .end small{display:block;margin-top:clamp(50px,8vw,110px);font-size:14.5px;line-height:1.5;color:var(--soft);max-width:70ch}
+
+/* messages to Tosco */
+.kinds{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0}
+.kinds legend,.likes legend,.fld span{font-weight:750;font-stretch:88%;font-size:19px;line-height:1.2;padding:0;margin-bottom:11px;display:block}
+.kinds label,.likes label{cursor:pointer;position:relative}
+.kinds input,.likes input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.kinds label span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:2px solid var(--ink);border-radius:22px;font-weight:650;transition:background .2s,color .2s}
+.kinds input:checked+span{background:var(--ink);color:#fff}
+.kinds input:focus-visible+span,.likes input:focus-visible~.f{outline:3px solid var(--ink);outline-offset:4px}
+.likes{border:0;padding:0;margin:clamp(26px,3vw,40px) 0 0;min-width:0}
+.likes div{display:flex;gap:clamp(10px,1.1vw,18px);overflow-x:auto;padding:6px 6px 14px;margin:0 -6px;scrollbar-color:var(--ink) transparent;scrollbar-width:thin}
+.likes label{flex:none;--h:clamp(170px,17vw,270px);width:calc(var(--h)*var(--a))}
+.likes .f{display:block;position:relative;width:100%;aspect-ratio:var(--a);background:#1b1d1d}
+.likes img{width:100%;height:100%;object-fit:cover}
+.likes .f::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 0 var(--ink);transition:box-shadow .28s var(--out)}
+.likes input:checked~.f::after{box-shadow:inset 0 0 0 7px var(--ink)}
+.likes b{display:block;margin-top:9px;font-weight:650;font-size:15.5px;line-height:1.25}
+.likes input:checked~b{font-weight:800}
+@media(hover:hover){.likes label:hover .f::after{box-shadow:inset 0 0 0 4px var(--ink)}.likes input:checked:hover~.f::after{box-shadow:inset 0 0 0 7px var(--ink)}}
+.write{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) auto;gap:16px clamp(12px,1.5vw,24px);align-items:end;margin-top:clamp(20px,2.4vw,34px)}
+.fld{display:block;min-width:0}
+.fld input,.fld textarea{display:block;width:100%;font:inherit;font-size:17px;color:var(--ink);background:#f1f3f2;border:2px solid var(--ink);border-radius:0;padding:11px 14px;min-height:52px;-webkit-appearance:none}
+.fld textarea{resize:vertical;min-height:120px;line-height:1.45}
+.fld ::placeholder{color:#5c615f;opacity:1}
+.write .btn,.askform .btn{min-height:52px;padding:0 24px;border-radius:26px}
+.btn[disabled]{opacity:.55;cursor:default}
+.note{font-size:14.5px;line-height:1.45;color:var(--soft);margin-top:12px}
+.res{font-weight:650;margin-top:14px;min-height:1.5em}
+.own{font-weight:600;text-underline-offset:4px;display:inline-block;padding:10px 0}.own[hidden]{display:none}
+.hp{position:absolute;left:-9999px}
+#ask{width:min(560px,calc(100vw - 24px));overflow:auto}
+.askform{padding:clamp(20px,4vw,34px)}
+.askform header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.askform h2{font-size:clamp(34px,5vw,48px)}
+.askform .ico{border-color:#fff;flex:none}
+.askform .fld{margin-top:20px}.askform .fld input,.askform .fld textarea{border-color:#f1f3f2}
+.askform .btn{margin-top:22px;background:#f1f3f2;color:#101212}
+.askform .note{color:#b9bdbb}
+@media(hover:hover){.askform .ico:hover{background:#fff;color:#101212}.askform .btn:hover{background:#fff}}
+.bar .btn{background:#f1f3f2;color:#101212;flex:none;padding:0 16px}
+@media(hover:hover){.bar .btn:hover{background:#fff}}
+@media(max-width:820px){.write{grid-template-columns:1fr}.write .btn{justify-content:center}.likes label{--h:190px}}
 
 dialog{border:0;padding:0;margin:auto;background:#1b1d1d;color:#fff;max-width:calc(100vw - 24px);max-height:calc(100svh - 24px);overflow:hidden;opacity:0;transform:translateY(14px) scale(.98);transition:opacity .16s ease-in,transform .16s ease-in,display .16s allow-discrete,overlay .16s allow-discrete}
 dialog[open]{opacity:1;transform:none;transition:opacity .3s var(--out),transform .42s var(--out),display .42s allow-discrete,overlay .42s allow-discrete}
@@ -106,7 +151,8 @@ dialog :focus-visible{outline-color:#fff}
 @media(max-width:820px){
  .hero{--d:min(132vw,600px);height:auto;min-height:0;display:flex;flex-direction:column;padding:22px 0 0}
  .info{display:contents}
- .info h1{position:static;order:0;padding:0 var(--pad);font-size:clamp(42px,12.4vw,66px)}
+ .lead{position:static;order:0;padding:0 var(--pad)}
+ .info h1{font-size:clamp(42px,12.4vw,66px)}
  .dial{position:relative;order:1;left:50%;top:0;margin:20px 0 0 calc(var(--d)/-2);flex:none}
  .now{position:relative;order:2;top:0;padding:20px var(--pad) 0}
  .now::before{top:calc(var(--d)*-.02);left:50%;right:auto;width:4px;height:calc(var(--d)*.02 + 12px);margin-left:-2px}
@@ -119,6 +165,7 @@ dialog :focus-visible{outline-color:#fff}
  .two .it{flex:1 1 100%}
  .it b{font-size:17px}.it.v b{flex-wrap:wrap}
 }
+@media(max-width:820px){.bar{flex-wrap:wrap;gap:6px 14px;height:auto;padding:12px 12px 12px 16px}.bar strong{flex:1 0 100%;font-size:16px}.bar a{margin-right:auto}.bar .btn{padding:0 15px;font-size:15px}dialog video{max-height:calc(100svh - 150px)}dialog video.v{height:calc(100svh - 150px)}}
 @media(max-width:820px) and (max-height:500px){dialog video.v{height:calc(100svh - 92px)}}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
@@ -137,7 +184,10 @@ dialog :focus-visible{outline-color:#fff}
   <div class="stage"><button id="open" tabindex="-1" aria-label="Watch this piece"><canvas id="cv" width="506" height="900"></canvas></button></div>
  </div>
  <div class="info">
-  <h1>Edits, animation and websites by Tosco</h1>
+  <div class="lead">
+   <h1>Edits, animation and websites by Tosco</h1>
+   <div class="want"><p>Want Tosco to work for you?</p><button class="btn" id="askopen">Send Tosco a message</button></div>
+  </div>
   <div class="now">
    <h2 id="nt">One-way doors</h2>
    <p id="nd">Jeff Bezos on decisions you can't undo. Turn the ring to scrub to the next piece.</p>
@@ -196,13 +246,37 @@ dialog :focus-visible{outline-color:#fff}
 </section>
 
 <section class="end" id="hire">
- <h2>Send me one clip or one page</h2>
- <p class="say">Reply to me where you found this link and tell me what it has to do.</p>
+ <h2>Make me one like this</h2>
+ <p class="say">Pick what you need, tap the piece you like, and leave your email. Tosco will write back.</p>
+ <form id="order" novalidate>
+  <fieldset class="kinds"><legend>Make me</legend></fieldset>
+  <fieldset class="likes"><legend>Like this one</legend><div></div></fieldset>
+  <div class="write">
+   <label class="fld"><span>Your email</span><input type="email" name="email" autocomplete="email" placeholder="you@gmail.com" required></label>
+   <label class="fld"><span>Anything else? (optional)</span><input type="text" name="message" maxlength="1500" placeholder="What is it for, and when do you need it?"></label>
+   <button class="btn">Send to Tosco</button>
+  </div>
+  <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="res" role="status"></p>
+  <a class="own" target="_blank" rel="noopener" hidden>Write from my own Gmail too</a>
+  <p class="note">Your email is used only to reply to you.</p>
+ </form>
  <small>These are samples and concepts I made myself. The companies and speakers shown didn't commission them, and their footage, names and logos belong to them. The page is grey for the same reason a colour-grading room is: it keeps the colours in the work true.</small>
 </section>
 </main>
 
-<dialog id="dlg" aria-labelledby="dt"><video id="dv" controls playsinline></video><div class="bar"><strong id="dt"></strong><a id="dp" target="_blank" rel="noopener">See its page</a><button class="ico" id="dx" aria-label="Close"><svg viewBox="0 0 18 18"><path d="M3.5 1.5 9 7l5.5-5.5 2 2L11 9l5.5 5.5-2 2L9 11l-5.5 5.5-2-2L7 9 1.500 3.500z"/></svg></button></div></dialog>
+<dialog id="dlg" aria-labelledby="dt"><video id="dv" controls playsinline></video><div class="bar"><strong id="dt"></strong><a id="dp" target="_blank" rel="noopener">See its page</a><button class="btn" id="dm">Make me one</button><button class="ico" id="dx" aria-label="Close"><svg viewBox="0 0 18 18"><path d="M3.5 1.5 9 7l5.5-5.5 2 2L11 9l5.5 5.5-2 2L9 11l-5.5 5.5-2-2L7 9 1.500 3.500z"/></svg></button></div></dialog>
+
+<dialog id="ask" aria-labelledby="askt"><form class="askform" id="askform" novalidate>
+ <header><h2 id="askt">Send Tosco a message</h2><button type="button" class="ico" id="askx" aria-label="Close"><svg viewBox="0 0 18 18"><path d="M3.5 1.5 9 7l5.500-5.500 2 2L11 9l5.500 5.500-2 2L9 11l-5.500 5.500-2-2L7 9 1.500 3.500z"/></svg></button></header>
+ <label class="fld"><span>Your email</span><input type="email" name="email" autocomplete="email" placeholder="you@gmail.com" required></label>
+ <label class="fld"><span>What do you need?</span><textarea name="message" maxlength="1500" placeholder="A video, an animation or a website. Say what it has to do." required></textarea></label>
+ <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <button class="btn">Send message</button>
+ <p class="res" role="status"></p>
+  <a class="own" target="_blank" rel="noopener" hidden>Write from my own Gmail too</a>
+ <p class="note">Your email is used only to reply to you.</p>
+</form></dialog>
 
 <script>
 /* ---------- the work. Add new pieces here ---------- */
@@ -332,10 +406,47 @@ reel.src='media/reel.mp4';reel.load();requestAnimationFrame(tick);
 
 /* viewer */
 const dlg=$('#dlg'),dv=$('#dv');let back=null;
-function play(k,from){const p=P[k];back=from;modal=true;pausing();dv.className=p.a>1?'w':'v';dv.style.setProperty('--a',p.a);dv.poster='media/poster/'+k+'.jpg';dv.src=full(k);$('#dt').textContent=p.t;$('#dp').href=U+p.p;dlg.showModal();dv.play().catch(()=>{})}
+let now='';
+function play(k,from){const p=P[k];now=k;back=from;modal=true;pausing();dv.className=p.a>1?'w':'v';dv.style.setProperty('--a',p.a);dv.poster='media/poster/'+k+'.jpg';dv.src=full(k);$('#dt').textContent=p.t;$('#dp').href=U+p.p;dlg.showModal();dv.play().catch(()=>{})}
 dlg.addEventListener('close',()=>{dv.pause();dv.removeAttribute('src');dv.load();modal=false;pausing();back&&back.focus({preventScroll:true})});
-$('#dx').onclick=()=>dlg.close();dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#dx').onclick=()=>dlg.close();
+$('#dm').onclick=()=>{const k=now;back=null;dlg.close();choose(KINDS.find(x=>x[2].includes(k))?.[0]||'reel',k);$('#hire').scrollIntoView();$('#order [name=email]').focus({preventScroll:true})};
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-k]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();play(a.dataset.k,a)});
+
+/* messages go to the "Sample page replies" Google Form in Tosco's account, which emails him (same form as pitch-samples/kit/ask.js) */
+const SEND='https://docs.google.com/forms/d/e/1FAIpQLSefn4zDhT8T1K7btvvUlS39Y3dWTlMoJIPb0Q55Mm1rlz5FhA/formResponse',TO=['tosco043','gmail.com'].join('@');
+const KINDS=[
+ ['ad','an ad',['dawn','qisma3','zyke-band','doorbotics','duo-fold','tasvr','pawpulse']],
+ ['reel','a reel',['doors','hands','frontier','messages','lumi','kosmo']],
+ ['film','a product film',['cashlane','c20','spool','coprod','circuit-ninja','sallea','streak','chorus-review']],
+ ['animation','an animation',['spacex','maple','blip','lumi','parga-japon','lake','polden-trailer']],
+ ['website','a website',['garages','theory','telltale','pond','firsthold','icons','mahj']]];
+const order=$('#order'),likes=$('.likes div');
+const piece=k=>P[k]?[P[k].t,P[k].a,'media/poster/'+k+'.jpg']:[SITES[k][1],1.6,'media/site/'+k+'.jpg'];
+$('.kinds').insertAdjacentHTML('beforeend',KINDS.map(x=>`<label><input type="radio" name="kind" value="${x[0]}"><span>${x[1][0].toUpperCase()+x[1].slice(1)}</span></label>`).join(''));
+function choose(kind,pick){const x=KINDS.find(k=>k[0]===kind);order.kind.value=kind;
+ const l=pick&&!x[2].includes(pick)?[pick,...x[2]]:x[2];pick=pick||l[0];
+ likes.innerHTML=l.map(k=>{const[t,a,src]=piece(k);return `<label style="--a:${a}"><input type="radio" name="like" value="${k}"${k===pick?' checked':''}><span class="f"><img src="${src}" alt="" loading="lazy"></span><b>${t}</b></label>`}).join('');
+ const on=likes.querySelector(':checked').parentNode;likes.scrollLeft=on.offsetLeft-likes.offsetLeft-6}
+$('.kinds').addEventListener('change',()=>choose(order.kind.value));choose('ad');
+async function send(form,subject,lines){const res=form.querySelector('.res'),b=form.querySelector('.btn'),m=form.email;
+ if(!m.value.trim()||!m.checkValidity()){res.textContent='Please type your email so Tosco can reply.';m.focus();return}
+ if(form.message.required&&!form.message.value.trim()){res.textContent='Please say what you need.';form.message.focus();return}
+ if(form._honey.value)return;
+ b.disabled=true;res.textContent='Sending…';
+ const text=lines.join('\n'),own=form.querySelector('.own');
+ try{await fetch(SEND,{method:'POST',mode:'no-cors',body:new URLSearchParams({'entry.1658629509':subject,'entry.1087942960':text,'entry.1373990256':m.value.trim()})});
+  res.textContent='Sent. Tosco will reply to '+m.value.trim()+'.';form.message.value=''}
+ catch(_){res.textContent='That did not send. Check your connection and try again, or write from your own Gmail.'}
+ own.href='https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&su='+encodeURIComponent(lines[0].slice(0,80))+'&body='+encodeURIComponent('Hi Tosco,\n\n'+text+'\n');own.hidden=false;
+ b.disabled=false}
+order.addEventListener('submit',e=>{e.preventDefault();const x=KINDS.find(k=>k[0]===order.kind.value),k=order.like.value,t=piece(k)[0];
+ send(order,'Main page: order',['Make me '+x[1]+' like "'+t+'"',U+(P[k]?P[k].p:SITES[k][0]),order.message.value.trim()].filter(Boolean))});
+const ask=$('#ask');
+$('#askopen').onclick=()=>{modal=true;pausing();ask.showModal()};$('#askx').onclick=()=>ask.close();
+ask.addEventListener('click',e=>{if(e.target===ask)ask.close()});ask.addEventListener('close',()=>{modal=false;pausing()});
+$('#askform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;send(f,'Main page: message',[f.message.value.trim()])});
 </script>
 </body>
 </html>
